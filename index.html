@@ -1,0 +1,474 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>For Ashley • 2026 Edition 🌿</title><meta property="og:title" content="For Ashley • 2026 Edition 🌿"><meta property="og:description" content="A private 2026 time capsule."><style>
+:root{--bg:#161A18;--sand:#212724;--paper:#28302C;--ink:#F2EFE9;--muted:#A3ABA6;--sage:#84A98C;--sage-d:#A8C6AF;--sage-l:rgba(132,169,140,0.16);--border:#36403B;--err:#E07A72}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;line-height:1.65;overflow-x:hidden;min-height:100vh}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(44,48,46,0.035) 1px,transparent 0);background-size:22px 22px;pointer-events:none;z-index:0}
+#top-dock{position:fixed;top:-70px;left:0;right:0;background:rgba(24,29,27,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;justify-content:center;gap:8px;z-index:80;transition:top .7s ease;font-size:.82rem;font-weight:600;color:var(--sage-d)}
+#top-dock.show{top:0}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:20;background:var(--bg);transition:opacity .5s,transform .5s,visibility .5s}
+.stage.gone{opacity:0;transform:scale(0.95);visibility:hidden;pointer-events:none}
+.badge{display:inline-block;background:var(--sage-l);color:var(--sage-d);padding:5px 14px;border-radius:20px;font-size:.74rem;font-weight:600;letter-spacing:.6px;margin-bottom:10px;text-transform:uppercase}
+.peek-deck{position:relative;width:300px;height:190px;margin:18px auto;touch-action:pan-y}
+.v-card{position:absolute;top:0;width:190px;height:185px;background:var(--paper);border:1.5px solid var(--border);border-radius:16px;padding:16px 14px;box-shadow:0 10px 24px rgba(44,48,46,.08);display:flex;flex-direction:column;justify-content:space-between;text-align:center;cursor:pointer;transition:all .45s ease;user-select:none}
+.v-card.front{left:12px;transform:scale(1) rotate(-1.5deg);z-index:2;border-color:var(--sage);background:#2D3832}
+.v-card.back{left:98px;transform:scale(0.88) rotate(4deg);opacity:0.75;z-index:1}
+.disc{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,#2C302E 28%,#434946 30%,#2C302E 32%,#1E2120 65%,#2C302E 67%);margin:0 auto;display:flex;align-items:center;justify-content:center}
+.disc::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--sage);border:2px solid var(--paper)}
+.v-card.front .disc{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.swipe-btns{display:flex;gap:10px;justify-content:center;margin-top:6px}
+.sbtn{background:var(--sand);border:1px solid var(--border);color:var(--ink);padding:10px 16px;border-radius:24px;font-size:.84rem;font-weight:600;cursor:pointer}
+.sbtn.pri{background:var(--sage);color:#fff;border-color:var(--sage)}
+.vbox{background:var(--sand);border:1px solid var(--border);border-radius:24px;padding:30px 24px;max-width:370px;width:100%;text-align:center;box-shadow:0 12px 32px rgba(44,48,46,.07)}
+.inp{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--border);background:var(--paper);font-size:1rem;color:var(--ink);text-align:center;margin-top:14px;outline:none}
+.inp.shk{border-color:var(--err);animation:shk .35s}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.errmsg{color:var(--err);font-size:.82rem;margin-top:8px;min-height:18px}
+.btn{background:var(--sage);color:#fff;border:none;padding:14px 28px;border-radius:30px;font-size:.98rem;font-weight:600;cursor:pointer;margin-top:10px;width:100%}
+.trophy-free{text-align:center;transform:scale(0.4);opacity:0;transition:all .65s cubic-bezier(.18,.89,.32,1.28)}
+#stage-trophy.active .trophy-free{transform:scale(1);opacity:1}
+#stage-trophy.docking .trophy-free{transform:translateY(-44vh) scale(0.22);opacity:0}
+.trophy-glow{font-size:5.2rem;display:inline-block;animation:flt 2s infinite ease-in-out}
+@keyframes flt{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+
+.gift-box{position:relative;width:250px;height:250px;margin:0 auto;cursor:pointer;animation:flt 3.2s infinite ease-in-out;perspective:1000px}
+.gift-box.opened{animation:none;cursor:default}
+.box-base{position:absolute;inset:14px;background:linear-gradient(145deg,#252C28,#1D2320);border:1.5px solid #CFC5B2;border-radius:18px;box-shadow:0 18px 40px rgba(44,48,46,.14);display:flex;align-items:center;justify-content:center}
+.box-lid{position:absolute;inset:6px;background:linear-gradient(145deg,#2D3631,#232A26);border:1.5px solid #D5CCB9;border-radius:20px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;box-shadow:0 10px 25px rgba(44,48,46,.08);transition:transform .85s cubic-bezier(.3,1.1,.4,1),opacity .7s ease}
+.gift-box.opened .box-lid{transform:translateY(-90px) rotateX(25deg) scale(1.06);opacity:0;pointer-events:none}
+.rib-v,.rib-h{position:absolute;background:var(--sage);z-index:4;transition:transform .6s ease,opacity .5s ease}
+.rib-v{top:6px;bottom:6px;left:50%;width:22px;transform:translateX(-50%)}
+.rib-h{left:6px;right:6px;top:50%;height:22px;transform:translateY(-50%)}
+.gift-box.opened .rib-v{transform:translateX(-50%) scaleY(0);opacity:0}
+.gift-box.opened .rib-h{transform:translateY(-50%) scaleX(0);opacity:0}
+.bow-crest{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7EA38B,#4E6B59);color:#FAF8F5;font-family:Georgia,serif;font-weight:bold;font-size:.9rem;display:flex;align-items:center;justify-content:center;z-index:5;position:relative;box-shadow:0 6px 16px rgba(44,48,46,.28),inset 0 0 0 3px rgba(255,255,255,.22);animation:pulse 2.2s infinite;transition:transform .5s,opacity .4s}
+.gift-box.opened .bow-crest{transform:scale(1.4);opacity:0;pointer-events:none}
+
+/* Old */
+.gatefold-wrap{perspective:1200px;width:270px;height:270px;margin:0 auto;position:relative;cursor:pointer;animation:flt 3.2s infinite ease-in-out}
+.gatefold-wrap.opened{animation:none;cursor:default}
+.gf-back{position:absolute;inset:0;background:#EAE2D1;border:1.5px solid #CFC5B2;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 38px rgba(44,48,46,.14)}
+.gf-vinyl{position:absolute;top:15px;right:-26px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,#222524 26%,#3B403E 28%,#1E201F 30%,#181A19 68%,#2C302E 70%);z-index:1;transition:transform .9s ease;box-shadow:0 8px 20px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center}
+.gf-vinyl::after{content:"A•26";color:#FAF8F5;font-family:Georgia,serif;font-size:.75rem;font-weight:bold;width:64px;height:64px;border-radius:50%;background:var(--sage);border:3px solid #FAF8F5;display:flex;align-items:center;justify-content:center}
+.gatefold-wrap.opened .gf-vinyl{transform:translateX(38px) rotate(180deg)}
+.gf-cover{position:absolute;inset:0;background:linear-gradient(145deg,#F7F3E8,#E8DFCC);border:1.5px solid #CFC5B2;border-radius:12px;z-index:3;transform-origin:left center;transition:transform .95s cubic-bezier(.4,0,.2,1);padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-shadow:4px 0 18px rgba(0,0,0,.08)}
+.gatefold-wrap.opened .gf-cover{transform:rotateY(-155deg);pointer-events:none}
+.gf-spine{position:absolute;top:0;bottom:0;left:0;width:14px;background:var(--sage);border-radius:12px 0 0 12px}
+
+/* Blurred Reading Overlay */
+#blur-reader{position:fixed;inset:0;background:rgba(18,22,20,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:95;display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+#blur-reader.show{display:flex;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.liner-note{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:28px 22px;max-width:430px;width:100%;max-height:86vh;overflow-y:auto;box-shadow:0 20px 50px rgba(44,48,46,.15);animation:unfoldNote .75s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes unfoldNote{0%{opacity:0;transform:scale(.85) translateY(20px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.liner-note p{margin-bottom:14px;font-size:.95rem;color:var(--ink)}
+.sign{font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:var(--sage-d);margin-top:16px}
+
+/* Scrollable Extras After Reading */
+#extras-stage{display:none;max-width:500px;margin:0 auto;padding:74px 20px 80px;position:relative;z-index:10}
+#extras-stage.show{display:block;animation:fadeIn .6s ease}
+.deck-box{background:var(--sand);border:1px solid var(--border);border-radius:20px;padding:24px 20px;margin-bottom:26px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.deck-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px dashed var(--border)}
+.rcpt{background:#222825;border:1px dashed #4A5750;border-radius:12px;padding:20px;font-family:"Courier New",monospace;font-size:.84rem;margin-bottom:26px}
+.rhead{text-align:center;border-bottom:1px dashed #B8B2A6;padding-bottom:10px;margin-bottom:10px}
+.rrow{display:flex;justify-content:space-between;margin-bottom:8px}
+.rtot{border-top:1px dashed #B8B2A6;padding-top:10px;margin-top:10px;font-weight:bold;display:flex;justify-content:space-between}
+.wlist{background:var(--sand);border-radius:18px;padding:20px;margin-bottom:26px}
+.witem{display:flex;align-items:center;gap:12px;background:var(--paper);padding:12px 14px;border-radius:12px;margin-top:10px;cursor:pointer;font-size:.9rem;border:1px solid var(--border)}
+.wbox{width:20px;height:20px;border-radius:6px;border:2px solid var(--sage);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.8rem}
+.witem.chk .wbox{background:var(--sage)}
+.igbtn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:14px 28px;border-radius:30px;font-weight:600;font-size:.95rem}
+
+/* 3D Steel Bank Vault & Serrated Burnt Parchment */
+.vault-area{margin:26px auto 30px;text-align:center;perspective:1100px}
+.vault-frame{width:230px;height:230px;margin:10px auto;position:relative;background:#1A1C1E;border-radius:18px;box-shadow:inset 0 0 28px #000,0 14px 30px rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.vault-door{position:absolute;inset:0;transform-origin:left center;transition:transform 1.1s cubic-bezier(.4,0,.2,1);z-index:3}
+.vault-frame.door-open .vault-door{transform:rotateY(-112deg)}
+.v-wheel{transform-origin:115px 115px;transition:transform .95s cubic-bezier(.3,1.2,.4,1)}
+.vault-frame.spin-wheel .v-wheel{transform:rotate(540deg)}
+.v-bolt{transition:transform .5s ease}
+.vault-frame.bolt-slide .v-bolt{transform:translateX(-18px)}
+.scroll-inside{text-align:center;padding:16px;opacity:0;transform:scale(.85);transition:all .6s ease;z-index:2}
+.vault-frame.door-open .scroll-inside{opacity:1;transform:scale(1)}
+.rolled-paper{width:130px;height:44px;background:linear-gradient(#DFCFAF,#C5B089,#DFCFAF);border-radius:8px;margin:0 auto 10px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center}
+.red-string{position:absolute;top:-3px;bottom:-3px;left:50%;width:6px;background:#A62626;transform:translateX(-50%);transition:all .6s ease}
+.red-bow{width:18px;height:18px;border:3px solid #A62626;border-radius:50%;position:relative;z-index:2;transition:all .6s ease}
+.untied .red-string{transform:translateX(-50%) scaleY(0);opacity:0}
+.untied .red-bow{transform:scale(1.8);opacity:0}
+
+#ancient-modal{position:fixed;inset:0;background:rgba(16,13,10,.94);backdrop-filter:blur(8px);z-index:150;display:none;align-items:center;justify-content:center;padding:18px;overflow-y:auto}
+#ancient-modal.open{display:flex}
+.burnt-scroll{background:radial-gradient(circle at center,#E6D1A7 48%,#B89764 82%,#4A3219 100%);color:#26190D;padding:34px 26px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.8),inset 0 0 42px rgba(42,24,8,.85);font-family:"Courier New",Courier,monospace;clip-path:polygon(2% 1%,9% 0%,17% 2%,26% 0%,35% 1%,45% 0%,54% 2%,63% 0%,73% 1%,82% 0%,91% 2%,98% 0%,100% 8%,98% 18%,100% 29%,99% 40%,100% 52%,98% 64%,100% 76%,98% 88%,100% 98%,92% 100%,83% 98%,74% 100%,64% 98%,55% 100%,45% 98%,36% 100%,26% 98%,16% 100%,7% 98%,1% 100%,0% 90%,2% 79%,0% 68%,1% 56%,0% 44%,2% 33%,0% 21%,1% 10%);animation:unrollScroll 1s ease forwards}
+@keyframes unrollScroll{0%{opacity:0;transform:scaleY(.15)}100%{opacity:1;transform:scaleY(1)}}
+.burnt-scroll p{margin-bottom:14px;font-size:.92rem;line-height:1.65;font-weight:700}
+
+/* Blooming Flower Bouquet Finale */
+.flower-finale{margin-top:38px;padding:26px 16px;text-align:center;border-top:1px dashed var(--border)}
+.bouquet{font-size:2.4rem;letter-spacing:6px;display:inline-block;animation:bloomSway 3.5s infinite ease-in-out}
+@keyframes bloomSway{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.08) rotate(2deg)}}
+.dust{position:fixed;border-radius:50%;background:radial-gradient(circle,rgba(235,222,198,.9),transparent);pointer-events:none;z-index:160;animation:floatDust 4.5s ease-out forwards}
+@keyframes floatDust{0%{opacity:0;transform:translate(0,20px)}25%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.apill{position:fixed;bottom:16px;right:16px;background:var(--ink);color:#FAF8F5;padding:9px 15px;border-radius:30px;font-size:.8rem;display:none;align-items:center;gap:6px;cursor:pointer;z-index:90}
+.conf{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:200;animation:fall 2.6s ease-out forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(88vh) rotate(540deg)}}
+
+.igbtn{background:#84A98C!important;color:#161A18!important;font-weight:700!important}
+.apill{background:#252C28!important;color:#F2EFE9!important;border:1.5px solid #84A98C!important}
+.float-ptr{position:absolute!important;top:-30px!important;left:50%!important;transform:translateX(-50%)!important;background:#84A98C!important;color:#161A18!important;padding:4px 12px!important;border-radius:20px!important;z-index:20!important}
+
+#ny-timer{font-family:"Courier New",monospace;font-size:.76rem;color:var(--sage-d);background:var(--sand);border:1px solid var(--border);padding:7px 14px;border-radius:20px;display:inline-block;margin-bottom:18px;letter-spacing:.4px}
+.toast-btn{background:var(--sand);color:var(--ink);border:1.5px solid var(--sage);padding:13px 22px;border-radius:30px;font-weight:600;font-size:.92rem;cursor:pointer;margin-bottom:12px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.toast-btn:active{transform:scale(.94)}
+.fly-emoji{position:fixed;font-size:1.6rem;pointer-events:none;z-index:210;animation:flyUp 1.8s ease-out forwards}
+@keyframes flyUp{0%{opacity:1;transform:translateY(0) scale(.8)}100%{opacity:0;transform:translateY(-45vh) scale(1.3) rotate(18deg)}}
+.capsule-stamp{display:inline-block;margin-top:14px;border:1px dashed var(--sage-d);color:var(--sage-d);font-family:"Courier New",monospace;font-size:.68rem;padding:4px 10px;border-radius:6px;opacity:.85}
+
+.stage.gone, #blur-reader:not(.show), #ancient-modal:not(.open), #adm-modal.gone {
+  pointer-events: none !important;
+  display: none !important;
+}
+#extras-stage.show {
+  position: relative !important;
+  z-index: 30 !important;
+  pointer-events: auto !important;
+}
+
+body::before, .orb, #top-dock:not(.show), .stage.gone, #blur-reader:not(.show), #ancient-modal:not(.open), #adm-modal.gone {
+  pointer-events: none !important;
+}
+.stage:not(.gone), #extras-stage.show, #blur-reader.show, #ancient-modal.open, #adm-modal:not(.gone) {
+  pointer-events: auto !important;
+  z-index: 60 !important;
+}
+button, a, input, .v-card, .gift-box, .vault-frame, .scroll-inside, .witem, .apill {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px;margin-right:4px}
+.eq-bars i{width:2.5px;background:#84A98C;border-radius:2px;animation:eqD .55s infinite alternate}
+.eq-bars i:nth-child(2){animation-delay:.18s}.eq-bars i:nth-child(3){animation-delay:.35s}
+.apill.paused .eq-bars i{animation:none;height:3px}
+@keyframes eqD{0%{height:3px}100%{height:12px}}
+.scratch-box{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:26px;text-align:center}
+.scratch-pad{position:relative;width:100%;height:96px;border-radius:14px;overflow:hidden;margin-top:10px;background:var(--paper);border:1.5px dashed var(--sage);display:flex;align-items:center;justify-content:center;padding:12px}
+#scratch-cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;z-index:3}
+.rate-box{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:26px;text-align:center}
+.rate-slider{width:100%;accent-color:#84A98C;margin:12px 0 6px;cursor:pointer}
+
+.eq-bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px;margin-right:4px}
+.eq-bars i{width:2.5px;background:#84A98C;border-radius:2px;animation:eqD .55s infinite alternate}
+.eq-bars i:nth-child(2){animation-delay:.18s}.eq-bars i:nth-child(3){animation-delay:.35s}
+.apill.paused .eq-bars i{animation:none;height:3px}
+@keyframes eqD{0%{height:3px}100%{height:12px}}
+.scratch-box{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:26px;text-align:center}
+.scratch-pad{position:relative;width:100%;height:96px;border-radius:14px;overflow:hidden;margin-top:10px;background:var(--paper);border:1.5px dashed var(--sage);display:flex;align-items:center;justify-content:center;padding:12px}
+#scratch-cv{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none;z-index:3}
+.rate-box{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:26px;text-align:center}
+.rate-slider{width:100%;accent-color:#84A98C;margin:12px 0 6px;cursor:pointer}
+
+.radar-box{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:26px;text-align:center;position:relative;overflow:hidden}
+.radar-line{display:flex;align-items:center;justify-content:space-between;max-width:240px;margin:14px auto;position:relative}
+.radar-line::before{content:"";position:absolute;left:24px;right:24px;top:50%;border-top:2px dashed var(--sage)}
+.r-pin{width:38px;height:38px;border-radius:50%;background:var(--paper);border:2px solid var(--sage);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;z-index:2;position:relative}
+.r-pulse{position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--sage);animation:rPing 2s infinite}
+@keyframes rPing{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.quiz-box,.wheel-card,.note-card{background:var(--sand);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:26px;text-align:center}
+.q-opt{display:block;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--border);padding:11px 14px;border-radius:12px;margin-top:8px;font-size:.88rem;cursor:pointer;text-align:left;transition:.2s}
+.q-opt.ok{border-color:#84A98C;background:rgba(132,169,140,.2);font-weight:600}
+.q-opt.bad{border-color:var(--err);opacity:.7}
+.spin-disc{width:130px;height:130px;border-radius:50%;margin:14px auto;border:4px solid var(--sage);background:conic-gradient(#28302C 0deg 90deg,#36423C 90deg 180deg,#28302C 180deg 270deg,#36423C 270deg 360deg);display:flex;align-items:center;justify-content:center;font-size:2rem;transition:transform 2.2s cubic-bezier(.15,.85,.25,1);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.garden-pad{background:var(--sand);border:1.5px dashed var(--sage);border-radius:20px;padding:24px 16px;margin-top:34px;text-align:center;min-height:150px;position:relative;overflow:hidden;cursor:pointer;user-select:none}
+.planted{position:absolute;font-size:1.7rem;transform:translate(-50%,-50%) scale(0);animation:bloomPop .5s cubic-bezier(.2,1.4,.4,1) forwards;pointer-events:none}
+@keyframes bloomPop{to{transform:translate(-50%,-50%) scale(1)}}
+.whisper-toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#252C28;color:#F2EFE9;border:1px solid var(--sage);padding:8px 16px;border-radius:20px;font-size:.8rem;z-index:220;animation:fadeIn .3s ease}
+</style></head><body><div id="top-dock">🏆 Most Favorite Person of 2026 • Ashley</div><div class="stage" id="stage-music"><span class="badge" >STEP 1 • PICK YOUR VIBE 🎧</span><h2 class="serif" style="font-size:1.55rem;text-align:center">Choose Your Soundtrack</h2><p style="color:var(--muted);font-size:.88rem;margin-top:4px">Tap or swipe between the two sleeves</p><div class="peek-deck" id="deck"><div class="v-card back" id="sl-ken" onclick="setSong('ken')"><span class="badge" >SIDE B</span><div class="disc" ></div><div ><strong>Kendrick Lamar</strong><br><small style='color:var(--muted)'>luther</small></div></div><div class="v-card front" id="sl-cole" onclick="setSong('cole')"><span class="badge" >SIDE A</span><div class="disc" ></div><div ><strong>J. Cole</strong><br><small style='color:var(--muted)'>Love Yourz</small></div></div></div><div class="swipe-btns" ><button class="sbtn" onclick="swapSleeve()">⇄ Switch Track</button><button class="sbtn pri" onclick="chooseSong()">Play & Continue →</button></div></div><div class="stage gone" id="stage-vault"><div class="vbox" ><span class="badge" >PRIVATE VAULT • ASHLEY 🌿</span><h2 class="serif" >Locked For Your Eyes Only</h2><p style="color:var(--muted);font-size:.88rem;margin-top:8px">Enter the secret code you gave me while the music plays.</p><input type="text" id="pw" class="inp" placeholder="Type secret password..." autocomplete="off"><div class="errmsg" id="err"></div><button class="btn" onclick="unlock()">Unlock Vault ✨</button></div></div><div class="stage gone" id="stage-trophy"><div class="trophy-free" ><div class="trophy-glow" >🏆</div><br><span class="badge" >OFFICIAL 2026 AWARD</span><h2 class="serif" style="font-size:1.85rem;line-height:1.25;margin:6px 0 8px">Most Favorite Person<br>of 2026</h2><p style="color:var(--muted);font-size:.96rem">Awarded exclusively to Ashley ✨</p></div></div><div class="stage gone" id="stage-jacket"><span class="badge" >SPECIAL KEEPSAKE • 2026</span><div class="gift-box" id="gf-box" onclick="openVinylJacket()"><div class="box-base" ><span style="font-size:.82rem;color:var(--muted)">Unfolding your note...</span></div><div class="box-lid" ><div class="bow-crest" >A•26</div><h3 class="serif" style="font-size:1.45rem;margin-top:12px">For Ashley</h3><p style="font-size:.82rem;color:var(--sage-d);font-weight:600;margin-top:4px">Tap the bow to untie &amp; open 🎁</p></div><div class="rib-v" ></div><div class="rib-h" ></div></div></div><div id="blur-reader"><div class="liner-note" ><span class="badge" >LINER NOTES • 2026</span><p >Hey Ashley 👋✨,</p><p >Before 2026 officially wraps up, I wanted to make something a little more lasting than a regular text—just to tell you that you have easily been my favorite friend this year 🏆🌿.</p><p >It's wild how we've never even met in person, yet you've managed to become one of the realest people in my corner 🌍🤝. Out of everyone I talked to in 2026, your energy just hits different. I really appreciate how open, honest, and easy to talk to you are—there's never any fake vibe with you, just good conversations and genuine support 💯.</p><p >Thank you for always keeping me on my toes, pushing me to stay focused and keep reading 📚🔥, and randomly blessing my timeline with unforgettable stories (I'm still not over Deborah walking at four months and standing up to greet the president with no legs—legendary storytelling 😂💀).</p><p >I'm genuinely grateful our paths crossed this year. Wishing you nothing but good vibes, clear focus, and huge wins heading into 2027 ✨🥂. Keep being you.</p><div class="sign" >— Sam ✌️</div><button class="btn" onclick="finishReading()" style="margin-top:20px">Continue Exploring ↓</button></div></div><div id="extras-stage"><div style="text-align:center"><div id="ny-timer">⏳ Loading 2027 countdown...</div></div><div class="deck-box" ><div id="mem-content"></div><div class="deck-nav" ><span id="mem-count" style="font-size:.8rem;color:var(--muted)">1 / 3</span><button class="sbtn pri" onclick="nextMem()">Next Memory →</button></div></div><div class="rcpt" ><div class="rhead" ><strong>2026 FRIENDSHIP RECEIPT</strong><br><span>ISSUED TO: ASHLEY • VIP</span></div><div class="rrow" ><span>In-person meetups</span><span>0</span></div><div class="rrow" ><span>Deborah stories</span><span>1</span></div><div class="rrow" ><span>Focus reminders</span><span>99+</span></div><div class="rtot" ><span>VERDICT</span><span>FAVORITE FRIEND</span></div></div><div class="wlist" ><h3 class="serif" style="font-size:1.1rem;margin-bottom:4px">2027 Long-Distance Plans ✨</h3><div class="witem" onclick="this.classList.toggle('chk')"><div class="wbox" >✓</div><span >More random IG photo drops 📸</span></div><div class="witem" onclick="this.classList.toggle('chk')"><div class="wbox" >✓</div><span >Keep the 2027 reading streak alive 📚</span></div></div><div class="vault-area" ><p style="font-size:.82rem;color:var(--muted);margin-bottom:6px">⚠️ SECRET ARCHIVE • Tap the wheel below</p><div class="vault-frame" id="v-frame" onclick="tapVault()"><div class="float-ptr" >TAP HERE 🔒</div><div class="vault-door" ><svg viewBox="0 0 230 230" width="230" height="230"><rect x="6" y="6" width="218" height="218" rx="16" fill="#4A4E52" stroke="#2D3033" stroke-width="4"/><rect x="18" y="18" width="194" height="194" rx="10" fill="#5B6065" stroke="#3A3E42" stroke-width="3"/><circle cx="115" cy="115" r="76" fill="#4E5358" stroke="#2D3033" stroke-width="5"/><circle cx="115" cy="115" r="64" fill="none" stroke="#757B82" stroke-width="2" stroke-dasharray="6 6"/><rect x="24" y="48" width="16" height="36" rx="4" fill="#323538"/><rect x="24" y="146" width="16" height="36" rx="4" fill="#323538"/><rect class="v-bolt" x="155" y="107" width="42" height="16" rx="3" fill="#2D3033"/><g class="v-wheel"><circle cx="115" cy="115" r="28" fill="none" stroke="#26292B" stroke-width="7"/><line x1="115" y1="77" x2="115" y2="153" stroke="#26292B" stroke-width="6" stroke-linecap="round"/><line x1="77" y1="115" x2="153" y2="115" stroke="#26292B" stroke-width="6" stroke-linecap="round"/><line x1="88" y1="88" x2="142" y2="142" stroke="#26292B" stroke-width="6" stroke-linecap="round"/><line x1="142" y1="88" x2="88" y2="142" stroke="#26292B" stroke-width="6" stroke-linecap="round"/><circle cx="115" cy="115" r="11" fill="#757B82" stroke="#26292B" stroke-width="3"/></g></svg></div><div class="scroll-inside" onclick="untieScroll(event)"><div class="rolled-paper" id="r-scroll"><div class="red-string" ></div><div class="red-bow" ></div></div><p style="color:#EFE6D5;font-size:.78rem;font-weight:600">Tap scroll to untie &amp; read 🕯️</p></div></div></div><div style="text-align:center">
+<div class="note-card">
+  <span class="badge">TIME CAPSULE REPLY ✍️</span>
+  <h3 class="serif" style="font-size:1.1rem">Leave a 2027 Wish for Sam</h3>
+  <input type="text" id="ash-note" class="inp" placeholder="Type a quick wish or 2027 goal..." style="margin-top:10px;font-size:.9rem">
+  <button class="sbtn pri" onclick="copyWish()" style="margin-top:10px;width:100%">Lock &amp; Copy Note for IG 📋</button>
+  <p id="copy-msg" style="font-size:.78rem;color:var(--sage-d);margin-top:6px;min-height:16px"></p>
+</div>
+<button class="toast-btn" onclick="clinkToast()">🥂 Cheers to 2027 (<span id="t-cnt">0</span>)</button><br><a href="https://instagram.com" target="_blank" class="igbtn">Send a Reply on IG 💬</a></div>
+<div class="garden-pad" id="garden" onclick="plantFlower(event)">
+  <span class="badge">INTERACTIVE GARDEN • <span id="fl-cnt">0</span> BLOOMED</span>
+  <p class="serif" style="font-size:.98rem;color:var(--sage-d);font-style:italic;margin-top:4px">Tap anywhere inside this box to plant flowers for 2027 🌸🌿</p>
+</div>
+</div><div class="stage gone" id="adm-modal" style="background:rgba(20,18,16,.85);z-index:140"><div class="vbox" ><span class="badge" >CLASSIFIED VAULT</span><h3 class="serif" >Enter Sam's Admission Number</h3><p style="color:var(--muted);font-size:.86rem;margin-top:6px">Ask Sam if you don't know it 👀</p><input type="text" id="adm-pw" class="inp" placeholder="Admission number..." autocomplete="off"><div class="errmsg" id="adm-err"></div><button class="btn" onclick="checkAdm()">Turn Wheel &amp; Open ⚙️</button><button class="sbtn" onclick="closeAdm()" style="margin-top:8px;width:100%">Cancel</button></div></div><div id="ancient-modal"><div class="burnt-scroll" ><p >🕯️ ARCHIVED MEMORY • 2026</p><p >Since you asked me for my admission number and untied this old burnt scroll...</p><p >Here is one old feeling I kept tucked away: I actually had a crush on you—even after you told me you were dating.</p><p >I never brought it up because I respect you and your relationship way too much, and having you as my favorite friend this year was already a win.</p><p >No weirdness at all—just wanted to leave 2026 with zero secrets. — Sam Kamau ✌️</p><button class="sbtn" onclick="document.getElementById('ancient-modal').classList.remove('open')" style="width:100%;margin-top:10px;background:#3B2B1A;color:#EFE6D5;border:none">Roll Scroll Back</button></div></div><div class="apill" id="apill" onclick="togA()"><span class="eq-bars"><i></i><i></i><i></i></span><span id="astat">Pause</span></div><audio id="bga" loop></audio><script>
+let activeSong="cole",startX=0,memIdx=0,vaultUnlocked=false,tCount=0;
+const PASS="rugutonhigh*54402031667",ADM="17968";
+const tr={cole:"jcole.mp3",ken:"kendrick.mp3"};
+const mems=[
+  {tag:"😂 FUNNIEST MOMENT",txt:"Still thinking about <strong>Deborah</strong>—walking at 4 months, losing her legs, and standing up to greet the president 💀."},
+  {tag:"📚 REALEST MOMENT",txt:"Even from miles away, you keep me motivated to stay focused and keep reading 💯."},
+  {tag:"🤫 INSIDE JOKE",txt:"Dating a focused guy who reads 24/7 while blaming yourself for not passing—2027 is your comeback 😂📖."}
+];
+
+const deck=document.getElementById("deck");
+if(deck){
+  deck.addEventListener("touchstart",e=>startX=e.touches[0].clientX,{passive:true});
+  deck.addEventListener("touchend",e=>{if(Math.abs(e.changedTouches[0].clientX-startX)>30)swapSleeve()});
+}
+
+function setSong(s){
+  activeSong=s;
+  const c=document.getElementById("sl-cole"),k=document.getElementById("sl-ken");
+  if(c)c.className="v-card "+(s==="cole"?"front":"back");
+  if(k)k.className="v-card "+(s==="ken"?"front":"back");
+}
+function swapSleeve(){setSong(activeSong==="cole"?"ken":"cole")}
+
+function chooseSong(){
+  const au=document.getElementById("bga"),pl=document.getElementById("apill"),st=document.getElementById("astat");
+  if(au){
+    au.src=tr[activeSong];au.volume=0.3;au.load();
+    au.play().then(()=>{if(pl)pl.style.display="flex";if(st)st.textContent="Pause";pl.classList.remove("paused");})
+    .catch(()=>{if(pl)pl.style.display="flex";if(st)st.textContent="Play";pl.classList.add("paused");});
+  }
+  document.getElementById("stage-music").classList.add("gone");
+  document.getElementById("stage-vault").classList.remove("gone");
+  setTimeout(()=>{const pw=document.getElementById("pw");if(pw)pw.focus();},250);
+}
+
+function togA(){
+  const au=document.getElementById("bga"),st=document.getElementById("astat");
+  if(!au)return;
+  if(au.paused){au.play();st.textContent="Pause";pl.classList.remove("paused");}else{au.pause();st.textContent="Play";pl.classList.add("paused");}
+}
+
+const pwEl=document.getElementById("pw");
+if(pwEl)pwEl.addEventListener("keypress",e=>{if(e.key==="Enter")unlock()});
+
+function unlock(){
+  const pw=document.getElementById("pw"),err=document.getElementById("err");
+  if(pw.value.trim().toLowerCase()===PASS.toLowerCase()){
+    document.getElementById("stage-vault").classList.add("gone");
+    const trS=document.getElementById("stage-trophy");
+    trS.classList.remove("gone");
+    setTimeout(()=>trS.classList.add("active"),50);
+    burst();
+    setTimeout(()=>{trS.classList.add("docking");document.getElementById("top-dock").classList.add("show");},2500);
+    setTimeout(()=>{trS.classList.add("gone");document.getElementById("stage-jacket").classList.remove("gone");},3150);
+  }else{
+    pw.classList.remove("shk");void pw.offsetWidth;pw.classList.add("shk");
+    err.textContent="Wrong password—try the exact code you sent me!";
+  }
+}
+
+function openVinylJacket(){playFx("chime");
+  const gf=document.getElementById("gf-box");
+  if(!gf||gf.classList.contains("opened"))return;
+  gf.classList.add("opened");
+  setTimeout(()=>document.getElementById("blur-reader").classList.add("show"),680);
+}
+
+function finishReading(){
+  document.getElementById("blur-reader").classList.remove("show");
+  document.getElementById("stage-jacket").classList.add("gone");
+  const ex=document.getElementById("extras-stage");
+  ex.classList.add("show");
+  renderMem();setTimeout(initScratch,200);
+}
+
+function renderMem(){
+  const mc=document.getElementById("mem-content"),cnt=document.getElementById("mem-count");
+  if(mc)mc.innerHTML='<span class="badge">'+mems[memIdx].tag+'</span><p style="font-size:.95rem;margin-top:6px">'+mems[memIdx].txt+'</p>';
+  if(cnt)cnt.textContent=(memIdx+1)+" / 3";
+}
+function nextMem(){memIdx=(memIdx+1)%3;renderMem();setTimeout(initScratch,200);}
+
+function tapVault(){
+  if(!vaultUnlocked){
+    document.getElementById("adm-modal").classList.remove("gone");
+    setTimeout(()=>{const ap=document.getElementById("adm-pw");if(ap)ap.focus();},200);
+  }
+}
+function closeAdm(){document.getElementById("adm-modal").classList.add("gone");}
+
+const admEl=document.getElementById("adm-pw");
+if(admEl)admEl.addEventListener("keypress",e=>{if(e.key==="Enter")checkAdm()});
+
+function checkAdm(){
+  const inp=document.getElementById("adm-pw"),err=document.getElementById("adm-err");
+  if(inp.value.trim()===ADM){
+    vaultUnlocked=true;closeAdm();
+    const vf=document.getElementById("v-frame");
+    playFx("click");vf.classList.add("spin-wheel");
+    setTimeout(()=>vf.classList.add("bolt-slide"),650);
+    setTimeout(()=>vf.classList.add("door-open"),1050);
+  }else{
+    inp.classList.remove("shk");void inp.offsetWidth;inp.classList.add("shk");
+    err.textContent="Wrong admission number! Ask Sam 👀";
+  }
+}
+
+function untieScroll(e){
+  e.stopPropagation();if(!vaultUnlocked)return;
+  document.getElementById("r-scroll").classList.add("untied");
+  dust();
+  setTimeout(()=>{document.getElementById("ancient-modal").classList.add("open");typeScroll();},650);
+}
+
+function clinkToast(){
+  tCount++;const tc=document.getElementById("t-cnt");if(tc)tc.textContent=tCount;
+  const em=["🥂","✨","🌿","💫","🤍"];
+  for(let i=0;i<8;i++){
+    const s=document.createElement("div");s.className="fly-emoji";s.textContent=em[i%em.length];
+    s.style.left=(20+Math.random()*60)+"vw";s.style.bottom="90px";
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1900);
+  }
+}
+
+function typeScroll(){
+  const box=document.querySelector(".burnt-scroll");if(!box||box.dataset.typed)return;
+  box.dataset.typed="1";
+  const ps=Array.from(box.querySelectorAll("p"));
+  const texts=ps.map(p=>{const tx=p.textContent;p.textContent="";return tx;});
+  let pi=0,ci=0;
+  function step(){
+    if(pi>=ps.length)return;
+    ps[pi].textContent+=texts[pi][ci++];
+    if(ci>=texts[pi].length){pi++;ci=0;setTimeout(step,220);}else{setTimeout(step,18);}
+  }
+  step();
+}
+
+function dust(){
+  for(let i=0;i<45;i++){
+    const d=document.createElement("div");d.className="dust";
+    const sz=4+Math.random()*8;d.style.width=sz+"px";d.style.height=sz+"px";
+    d.style.left=(15+Math.random()*70)+"vw";d.style.top=(25+Math.random()*50)+"vh";
+    d.style.setProperty("--dx",(Math.random()*160-80)+"px");
+    d.style.setProperty("--dy",(-60-Math.random()*140)+"px");
+    document.body.appendChild(d);setTimeout(()=>d.remove(),4800);
+  }
+}
+
+function burst(){
+  const cols=["#84A98C","#A8C6AF","#D9C5B2","#52705D"];
+  for(let i=0;i<36;i++){
+    const d=document.createElement("div");d.className="conf";
+    d.style.left=Math.random()*100+"vw";d.style.top="-10px";d.style.background=cols[i%4];
+    d.style.animationDuration=(1.8+Math.random()*1.4)+"s";
+    document.body.appendChild(d);setTimeout(()=>d.remove(),3500);
+  }
+}
+
+setInterval(()=>{
+  const el=document.getElementById("ny-timer");if(!el)return;
+  const diff=new Date("January 1, 2027 00:00:00").getTime()-Date.now();
+  if(diff<=0){el.textContent="🎉 HAPPY NEW YEAR 2027, ASHLEY!";return;}
+  const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+  el.textContent=`⏳ 2027 IN: ${d}d ${h}h ${m}m ${s}s`;
+},1000);
+
+function playFx(type){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    if(type==="chime"){o.type="sine";o.frequency.setValueAtTime(520,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(780,ctx.currentTime+0.25);g.gain.setValueAtTime(0.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.4);o.start();o.stop(ctx.currentTime+0.4);}
+    else{o.type="triangle";o.frequency.setValueAtTime(160,ctx.currentTime);g.gain.setValueAtTime(0.09,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.12);o.start();o.stop(ctx.currentTime+0.12);}
+  }catch(e){}
+}
+
+function initScratch(){
+  const cv=document.getElementById("scratch-cv");if(!cv||cv.dataset.ready)return;
+  cv.dataset.ready="1";
+  const r=cv.parentElement.getBoundingClientRect();
+  cv.width=r.width||320;cv.height=r.height||96;
+  const ctx=cv.getContext("2d");
+  ctx.fillStyle="#6B8E78";ctx.fillRect(0,0,cv.width,cv.height);
+  ctx.fillStyle="#F2EFE9";ctx.font="bold 14px sans-serif";ctx.textAlign="center";
+  ctx.fillText("✨ SCRATCH HERE WITH YOUR FINGER ✨",cv.width/2,cv.height/2+5);
+  let drawing=false;
+  const scratch=(x,y)=>{ctx.globalCompositeOperation="destination-out";ctx.beginPath();ctx.arc(x,y,20,0,Math.PI*2);ctx.fill();};
+  const pos=e=>{const b=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return[t.clientX-b.left,t.clientY-b.top];};
+  cv.addEventListener("mousedown",e=>{drawing=true;scratch(...pos(e))});
+  cv.addEventListener("mousemove",e=>{if(drawing)scratch(...pos(e))});
+  window.addEventListener("mouseup",()=>drawing=false);
+  cv.addEventListener("touchstart",e=>{drawing=true;scratch(...pos(e))},{passive:true});
+  cv.addEventListener("touchmove",e=>{if(drawing)scratch(...pos(e))},{passive:true});
+}
+
+function updateVibe(v){
+  const lbl=document.getElementById("vibe-lbl");if(!lbl)return;
+  if(v<40)lbl.textContent="10 / 10 (Solid)";
+  else if(v<75)lbl.textContent="1,000 / 10 (Elite Friend)";
+  else if(v<98)lbl.textContent="100,000 / 10 (Unmatched)";
+  else{lbl.textContent="1,000,000 / 10 (UNDISPUTED MVP 🏆)";clinkToast();}
+}
+
+
+const quizData=[
+  {q:"Q1: At what age did Deborah start walking?",opts:["4 months old 👶","2 years old","10 months old"],ans:0},
+  {q:"Q2: Why does Ashley joke she's not passing?",opts:["Too much Netflix","Dating a guy who reads 24/7 📚","Bad Wi-Fi"],ans:1},
+  {q:"Q3: How many times have we met in person?",opts:["3 times","0 times (Still undefeated 🌍)","Once at Java"],ans:1}
+];
+let qIdx=0;
+function loadQuiz(){
+  const qt=document.getElementById("q-title"),qo=document.getElementById("q-opts");
+  if(!qt||!qo)return;
+  if(qIdx>=quizData.length){
+    qt.textContent="🏆 3/3 PASSED!";
+    qo.innerHTML='<p style="color:var(--sage-d);font-weight:700;margin-top:8px">CERTIFIED DAY-ONE FRIEND ✅</p>';
+    clinkToast();return;
+  }
+  qt.textContent=quizData[qIdx].q;
+  qo.innerHTML=quizData[qIdx].opts.map((o,i)=>`<button class="q-opt" onclick="ansQuiz(${i},this)">${o}</button>`).join("");
+}
+function ansQuiz(i,btn){
+  if(i===quizData[qIdx].ans){btn.classList.add("ok");setTimeout(()=>{qIdx++;loadQuiz();},500);}
+  else{btn.classList.add("bad");}
+}
+loadQuiz();
+
+let deg=0;
+const dares=["Drop a random selfie on IG 📸","Send a 10-sec voice note 🎙️","Share your top 2027 song 🎧","Start a 7-day reading streak 📚","Tell another Deborah-level story 😂"];
+function spinDare(){
+  const w=document.getElementById("dare-wheel"),r=document.getElementById("dare-res");
+  deg+=720+Math.floor(Math.random()*360);
+  w.style.transform=`rotate(${deg}deg)`;
+  r.textContent="Spinning...";
+  setTimeout(()=>{r.textContent="🎯 "+dares[Math.floor(Math.random()*dares.length)];clinkToast();},2250);
+}
+
+function copyWish(){
+  const inp=document.getElementById("ash-note"),msg=document.getElementById("copy-msg");
+  const txt=inp.value.trim();
+  if(!txt){msg.textContent="Type a short wish first!";return;}
+  if(navigator.clipboard)navigator.clipboard.writeText("My 2027 Wish for Sam: "+txt);
+  msg.textContent="Copied! Tap 'Send a Reply on IG' below & paste it 📋✨";
+  clinkToast();
+}
+
+let flCount=0;
+function plantFlower(e){
+  const g=document.getElementById("garden"),r=g.getBoundingClientRect();
+  const f=document.createElement("span");f.className="planted";
+  const fls=["🌸","🌷","🌼","🌿","🌺","🌻"];
+  f.textContent=fls[flCount%fls.length];
+  f.style.left=(e.clientX-r.left)+"px";f.style.top=(e.clientY-r.top)+"px";
+  g.appendChild(f);
+  flCount++;document.getElementById("fl-cnt").textContent=flCount;
+}
+
+let lastTap=0;
+document.body.addEventListener("touchend",e=>{
+  const now=Date.now();if(now-lastTap<300){showWhisper();}lastTap=now;
+});
+document.body.addEventListener("dblclick",showWhisper);
+function showWhisper(){
+  if(document.querySelector(".whisper-toast"))return;
+  const w=document.createElement("div");w.className="whisper-toast";
+  w.textContent="✨ Still glad we became friends in 2026";
+  document.body.appendChild(w);clinkToast();
+  setTimeout(()=>w.remove(),2400);
+}
+
+
+</script></body></html>
